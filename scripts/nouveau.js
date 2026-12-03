@@ -10,6 +10,8 @@
      rex                retour d'expérience d'exercice (rapport complet)
      rex-synthese       synthèse client d'un REX, une slide 16:9
      classeur-sse       classeur SSE / MASE complet (10 onglets)
+     pas-a-pas          pas à pas d'un logiciel : vue d'ensemble, une feuille par
+                        étape (capture annotée), vérification finale
 
    Le dossier reçoit :
      <nom>.html     la page à rédiger (copie du modèle)
@@ -30,6 +32,7 @@ const TYPES = {
   'rex': 'rex.html',
   'rex-synthese': 'rex-synthese-client.html',
   'classeur-sse': 'classeur-sse',
+  'pas-a-pas': 'pas-a-pas.html',
 };
 
 const [type, dossierArg, nomArg] = process.argv.slice(2);

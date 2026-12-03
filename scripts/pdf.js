@@ -13,7 +13,9 @@
    (installé automatiquement dans scripts/formulaire au premier besoin).
    Avant d'imprimer, contrôle la page :
      - feuilles qui débordent (texte coupé en bas) ;
-     - repères [[…]] restés dans le texte (contenu non rédigé).
+     - repères [[…]] restés dans le texte (contenu non rédigé) ;
+     - images introuvables ;
+     - pas à pas : grille d'aide au placement oubliée sur une capture.
    Code de sortie 2 si un contrôle échoue : le PDF est quand même produit,
    avec un bandeau rouge sur chaque feuille trop pleine.
    ========================================================================== */
@@ -74,6 +76,17 @@ try {
     alerte = true;
     console.log('ATTENTION : ' + deb.length + ' feuille(s) trop pleine(s) : ' +
       deb.map((mm) => mm + ' mm').join(', ') + ' coupés. Raccourcir ou ajouter une feuille.');
+  }
+  const imgs = (dom.match(/data-images-manquantes="([^"]+)"/) || [])[1];
+  if (imgs) {
+    alerte = true;
+    console.log('ATTENTION : image(s) introuvable(s) : ' + imgs);
+  }
+  const grilles =(dom.match(/class="pa-ecran[^"]*\bgrille\b/g) || []).length;
+  if (grilles) {
+    alerte = true;
+    console.log('ATTENTION : ' + grilles + ' capture(s) avec la grille d’aide au placement : ' +
+      'retirer la classe « grille » avant le PDF final.');
   }
   const texte = dom.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
   const reperes = [...new Set((texte.match(/\[\[[^\]]{0,80}\]\]/g) || []))];

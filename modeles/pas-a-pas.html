@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Titre du pas à pas]]</title>
+<link rel="stylesheet" href="socle/css/fonts.css">
+<link rel="stylesheet" href="socle/css/doc.css">
+<link rel="stylesheet" href="socle/css/fiche-reflexe.css">
+<link rel="stylesheet" href="socle/css/procedure.css">
+<link rel="stylesheet" href="socle/css/pas-a-pas.css">
+</head>
+<!--
+  PAS À PAS — une manipulation dans un logiciel (Planimed, MySamsic, Guardtek…).
+  Feuille 1 : vue d'ensemble. Puis UNE feuille par étape. Dernière feuille : vérification.
+  Règles et méthode d'annotation des captures : references/pas-a-pas.md.
+
+  data-famille  consigne (marine + bleu SAMSIC), toujours
+  data-libelle  « Pas à pas · <Logiciel> » : nom du document dans le pied
+  data-titre    le geste, court : « Prime de remplacement inopiné »
+-->
+<body data-famille="consigne" data-libelle="Pas à pas · [[Logiciel]]" data-titre="[[Titre court]]" data-maj="[[JJ/MM/AAAA]]">
+<div class="pr-doc fr-doc pa-doc">
+
+  <!-- ============================================================ FEUILLE 1 : VUE D'ENSEMBLE -->
+  <div class="doc-page fr-page">
+    <div class="fr-frame">
+      <header data-entete data-soustitre="[[Logiciel]] · [[N]] étapes · [[2]] minutes"
+        data-resume="[[À qui sert ce pas à pas et quand l'utiliser, en une ou deux phrases.]]"></header>
+
+      <!-- La seule chose à retenir : ce qu'on doit encore savoir faire si on a perdu la fiche. -->
+      <div class="pa-retenir">
+        <div class="pa-retenir-lab">La seule chose à retenir</div>
+        <div class="pa-retenir-msg">[[Le geste clé, ex. Un <span class="pa-touche">@</span> sur la ligne de l’agent, le jour du remplacement]]</div>
+        <div class="pa-retenir-sub">[[Précision facultative, ex. … dans la bonne catégorie :]]</div>
+        <!-- Facultatif : les cas à ne pas confondre (2 ou 3). Supprimer le bloc s'il n'y en a pas. -->
+        <div class="pa-choix">
+          <div><small>[[Lundi → vendredi]]</small><b>[[Prime inopiné semaine]]</b></div>
+          <div><small>[[Samedi et dimanche]]</small><b>[[Prime inopiné week-end]]</b></div>
+        </div>
+      </div>
+
+      <!-- Le plan : une ligne par étape, mêmes numéros que les feuilles. 7 étapes et plus : class="pa-plan serre". -->
+      <div class="pa-plan">
+        <a class="pa-plan-etape" href="#etape-1" style="--et:var(--et-1)">
+          <span class="pa-plan-n">1</span>
+          <span class="pa-plan-txt"><span class="pa-plan-titre">[[Ouvrir]]</span><span class="pa-plan-desc">[[Mois + client 888888 + coche verte]]</span></span>
+        </a>
+        <a class="pa-plan-etape" href="#etape-2" style="--et:var(--et-2)">
+          <span class="pa-plan-n">2</span>
+          <span class="pa-plan-txt"><span class="pa-plan-titre">[[Ajouter l'agent]]</span><span class="pa-plan-desc">[[Dans la bonne catégorie, seulement s'il n'y est pas déjà]]</span></span>
+        </a>
+        <a class="pa-plan-etape" href="#etape-3" style="--et:var(--et-1)">
+          <span class="pa-plan-n">3</span>
+          <span class="pa-plan-txt"><span class="pa-plan-titre">[[Vérifier et fermer]]</span><span class="pa-plan-desc">[[Les cases de la dernière page]]</span></span>
+        </a>
+      </div>
+
+      <!-- Repères à garder sous les yeux : codes, numéros, menus. Supprimer s'il n'y en a pas. -->
+      <div class="pa-reperes"><b>Repères</b><span>[[Client 888888]]</span><span>[[Mission 1]]</span><span>[[Niveau 99 · Planning réalisé]]</span></div>
+
+      <div class="pr-ressort"></div>
+      <footer data-pied></footer>
+    </div>
+  </div>
+
+  <!-- ============================================================ FEUILLE D'ÉTAPE, AVEC CAPTURE -->
+  <!-- Dupliquer cette feuille pour chaque étape. Une étape trop longue se coupe en 2A, 2B. -->
+  <div class="doc-page fr-page pa-etape-page" id="etape-1">
+    <div class="fr-frame">
+      <header data-entete data-soustitre="Pas à pas · [[Logiciel]]"></header>
+
+      <div class="pa-etape-tete">
+        <span class="pa-etape-num">1</span>
+        <div><div class="pa-etape-sur">Étape 1 sur [[N]]</div><div class="pa-etape-titre">[[Ouvrir le planning de remplacement]]</div></div>
+      </div>
+
+      <!-- Capture BRUTE dans img/ (sans annotation). Cadres et repères en % de l'image :
+           --x/--y = coin haut-gauche du cadre, ou CENTRE du repère ; --l/--h = taille du cadre.
+           Pour placer : ajouter la classe « grille » à pa-ecran, produire le PDF, lire, ajuster, retirer « grille ».
+           Capture trop haute : réduire par style="--larg:70%" sur pa-ecran. -->
+      <div class="pa-capture">
+        <div class="pa-ecran">
+          <img src="img/[[etape-1.png]]" alt="">
+          <span class="pa-cadre" style="--x:2%;--y:8%;--l:22%;--h:60%"></span><span class="pa-repere" style="--x:3%;--y:8%">1</span>
+          <span class="pa-cadre" style="--x:26%;--y:8%;--l:48%;--h:34%"></span><span class="pa-repere" style="--x:27%;--y:8%">2</span>
+          <span class="pa-cadre" style="--x:84%;--y:55%;--l:8%;--h:30%"></span><span class="pa-repere" style="--x:92%;--y:55%">3</span>
+          <!-- Masquer un nom ou un numéro (visuel seulement) : <span class="pa-masque" style="--x:;--y:;--l:;--h:"></span> -->
+        </div>
+        <div class="pa-legende">Les numéros rouges sur l’image sont ceux des gestes ci-dessous.</div>
+      </div>
+
+      <ol class="pa-gestes">
+        <li data-n="1">[[Choisir le <b>mois</b> et l’<b>année</b> du remplacement]]</li>
+        <li data-n="2"><span>[[Client : taper <span class="pa-touche">888888</span>]]<small>[[La mission 1 se remplit toute seule.]]</small></span></li>
+        <li data-n="3">[[Cliquer sur la <b>coche verte</b>]]</li>
+      </ol>
+
+      <div class="pa-encart ok"><i data-ic="coche"></i><div><b class="titre">C’est bon si :</b>[[ce qu’on voit à l’écran quand l’étape est réussie.]]</div></div>
+      <div class="pa-encart erreur"><i data-ic="croix"></i><div><b class="titre">Erreur fréquente :</b>[[l’erreur réellement constatée, et comment l’éviter.]]</div></div>
+
+      <div class="pr-ressort"></div>
+      <footer data-pied></footer>
+    </div>
+  </div>
+
+  <!-- ============================================================ FEUILLE D'ÉTAPE, RACCOURCI ET CAPTURE À VENIR -->
+  <div class="doc-page fr-page pa-etape-page" id="etape-2">
+    <div class="fr-frame">
+      <header data-entete data-soustitre="Pas à pas · [[Logiciel]]"></header>
+
+      <div class="pa-etape-tete">
+        <span class="pa-etape-num">2</span>
+        <div><div class="pa-etape-sur">Étape 2 sur [[N]]</div><div class="pa-etape-titre">[[Ajouter l’agent dans le planning]]</div></div>
+      </div>
+
+      <!-- Raccourci facultatif : le cas où l'on saute l'étape. -->
+      <div class="pa-saut"><i data-ic="fusee"></i><span>[[L’agent est déjà dans la liste ?]] <b>[[Passez à l’étape 3]]</b></span></div>
+
+      <!-- Capture pas encore fournie : emplacement pointillé (le repère [[…]] la fait signaler par pdf.js). -->
+      <div class="pa-capture-vide" style="--haut:70mm">
+        <b>Capture à ajouter</b>
+        <span>[[Capture à ajouter : écran de sélection de l’agent]]</span>
+      </div>
+
+      <ol class="pa-gestes">
+        <li data-n="1">[[<b>Clic droit</b> dans la zone des noms, sous la bonne catégorie]]</li>
+        <li data-n="2">[[Cliquer sur « Ajouter une affectation »]]</li>
+      </ol>
+
+      <div class="pa-encart question"><i data-ic="loupe"></i><div><b class="titre">[[L’agent n’est pas dans la liste ?]]</b>[[La réponse, en une phrase.]]</div></div>
+      <div class="pa-encart attention"><i data-ic="alerte"></i><div><b class="titre">Attention :</b>[[le piège qui fait échouer sans message d’erreur.]]</div></div>
+
+      <div class="pr-ressort"></div>
+      <footer data-pied></footer>
+    </div>
+  </div>
+
+  <!-- ============================================================ DERNIÈRE FEUILLE : VÉRIFICATION -->
+  <div class="doc-page fr-page" id="etape-3">
+    <div class="fr-frame">
+      <header data-entete data-soustitre="Avant de fermer : cochez les [[5]] cases"
+        data-resume="Une case vide ? On reprend l’étape concernée avant de fermer."></header>
+
+      <!-- Une case par point vérifiable à l'écran. Ce sont des cases du PDF remplissable. -->
+      <ul class="pa-verif">
+        <li>[[Le bon mois et la bonne année]]</li>
+        <li><span>[[La bonne catégorie]]<small>[[Semaine du lundi au vendredi, week-end le samedi et le dimanche]]</small></span></li>
+        <li>[[Le bon agent]]</li>
+        <li>[[Le @ sur la ligne de l’agent]]</li>
+        <li>[[Le @ sur le bon jour]]</li>
+      </ul>
+
+      <div class="pr-fort">
+        <span class="pr-fort-ic"><i data-ic="telephone"></i></span>
+        <div class="pr-fort-txt">
+          <b class="titre">Un doute ? On ne devine pas</b>
+          [[On appelle l’agence <b>avant</b> de saisir.]]
+          <div class="pa-contact">Contact : <span class="pr-champ long" data-champ="Contact"></span> Tél. : <span class="pr-champ" data-champ="Téléphone"></span></div>
+        </div>
+      </div>
+
+      <div class="pr-ressort"></div>
+      <div data-bandeau data-l1="[[Phrase-choc, ex. Bien saisi, bien payé]]" data-l2="[[Les gestes en une ligne, séparés par ·]]"></div>
+      <footer data-pied></footer>
+    </div>
+  </div>
+
+</div>
+<script src="socle/js/icones.js"></script>
+<script src="socle/js/logo-b64.js"></script>
+<script src="socle/js/agence.js"></script>
+<script src="socle/js/procedure.js"></script>
+</body>
+</html>

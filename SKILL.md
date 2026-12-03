@@ -1,6 +1,6 @@
 ---
 name: samsic-documents
-description: Produit les documents SAMSIC Sécurité à la charte maison (logo, cartouche marine, polices Bricolage Grotesque et Work Sans, pied légal CNAPS), sans qu'on ait à redonner le style ni un exemple. À utiliser dès qu'on demande, crée, refait, met à jour ou met en forme une fiche réflexe, une consigne pour les agents (consigne RH, prévention, sûreté), un cahier de consignes de site ou une formation au poste, un REX / RETEX / retour d'expérience d'exercice et sa synthèse client, ou un classeur SSE / MASE de site et ses onglets. Sortie PDF A4 (et Word modifiable en option).
+description: Produit les documents SAMSIC Sécurité à la charte maison (logo, cartouche marine, polices Bricolage Grotesque et Work Sans, pied légal CNAPS), sans qu'on ait à redonner le style ni un exemple. À utiliser dès qu'on demande, crée, refait, met à jour ou met en forme une fiche réflexe, une consigne pour les agents (consigne RH, prévention, sûreté), un cahier de consignes de site ou une formation au poste, un REX / RETEX / retour d'expérience d'exercice et sa synthèse client, un classeur SSE / MASE de site et ses onglets, ou un pas à pas / tutoriel / mode opératoire d'un logiciel avec captures d'écran annotées (Planimed, MySamsic, Guardtek). Sortie PDF A4 (et Word modifiable en option).
 ---
 
 # Documents SAMSIC Sécurité
@@ -23,10 +23,13 @@ Dans ce fichier, `<skill>` désigne le dossier qui contient ce `SKILL.md`.
 | REX, RETEX, retour d'expérience, compte rendu d'exercice | `rex` | [references/rex.md](references/rex.md) |
 | Synthèse client d'un REX, une slide | `rex-synthese` | [references/rex.md](references/rex.md) (§ Synthèse) |
 | Classeur SSE, classeur MASE, un onglet du classeur, personnaliser pour un site | `classeur-sse` | [references/classeur-sse.md](references/classeur-sse.md) |
+| Pas à pas, tutoriel, mode opératoire d'un logiciel (Planimed, MySamsic, Guardtek…) : où cliquer, quoi taper, captures d'écran | `pas-a-pas` | [references/pas-a-pas.md](references/pas-a-pas.md) |
 
 « Consigne » seule : si elle porte sur **un site** (poste, rondes, astreintes du client) → cahier de
 consignes ; si elle porte sur **un sujet** valable partout (congés, incivilités, Guardtek…) → consigne agents.
 Ne demander que si les deux lectures restent plausibles.
+
+« Comment faire X dans le logiciel » → **pas à pas** ; « la règle sur X » → consigne agents.
 
 Toujours lire aussi :
 - [references/charte.md](references/charte.md) : couleurs, typographie, en-tête, pied, ce qui ne change jamais ;
@@ -91,6 +94,7 @@ Exemples : `Cahier de consignes - Dépôt de Cournon.pdf`, `REX - Exercice alert
 et pour les fiches réflexes et consignes agents, rangées par catégorie avec une numérotation
 par catégorie : `RH/RH - 03 - Repos compensateurs RCR et RCN.pdf`
 (voir [fiche-reflexe.md](references/fiche-reflexe.md#collection--un-dossier-par-catégorie-une-numérotation-par-catégorie)).
+Pas à pas : `Pas a pas - <Logiciel> - <Sujet>.pdf`, ex. `Pas a pas - Planimed - Prime de remplacement inopine.pdf`.
 
 ## 3. Règles qui ne se discutent pas
 

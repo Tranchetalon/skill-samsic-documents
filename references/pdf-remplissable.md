@@ -28,7 +28,7 @@ PDF « papier » uniquement, sur demande expresse : ajouter `--sans-formulaire`.
 | Cellule vide étroite ou centrée (`td.c` : OK / Écart / SO, oui / non) | case à cocher |
 | `.ms-ligne` vide, `.pr-champ`, `.fr-sig-case`, `.ms-score-box` vide, ligne d'un encadré `ms-urgences .vide` | texte sur une ligne |
 | Cadre de `.ms-signatures`, zone pointillée `.ms-zone` vide | texte sur plusieurs lignes, sous le libellé |
-| `.ms-case`, ligne de `.pr-check` (hors `pr-cas`) | case à cocher |
+| `.ms-case`, ligne de `.pr-check` (hors `pr-cas`), ligne de `.pa-verif` (pas à pas) | case à cocher |
 
 Une cellule ou une ligne **déjà remplie** (texte imprimé) n'est pas un champ.
 Le corrigé d'un quiz (`.ms-corrige`) n'en contient jamais.

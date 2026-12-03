@@ -24,7 +24,7 @@ Les modèles (`modeles/`) en contiennent un exemple prêt à copier.
 <script src="socle/js/procedure.js"></script>
 ```
 CSS à charger, dans l'ordre : `fonts`, `doc`, `fiche-reflexe`, `procedure`, puis selon le type
-`rex` (REX, cahier, classeur), `mase` (cahier, classeur), `consignes-site` (cahier).
+`rex` (REX, cahier, classeur), `mase` (cahier, classeur), `consignes-site` (cahier), `pas-a-pas` (pas à pas).
 
 ## Structure et titres
 
@@ -92,6 +92,26 @@ Toute zone « au stylo » de ce catalogue (cellule vide, `ms-ligne`, `pr-champ`,
 `pdf.js` (tous les PDF sont remplissables). Attributs pour cas particuliers : `data-champ="Nom"` (forcer un champ
 texte), `data-champ-type="case"` (case à cocher), `data-champ="non"` (exclure). Détails :
 [pdf-remplissable.md](pdf-remplissable.md).
+
+## Pas à pas (pas-a-pas.css)
+
+Conteneur : `<div class="pr-doc fr-doc pa-doc">` ; feuille d'étape : `fr-page pa-etape-page`.
+Méthode d'annotation et règles : [pas-a-pas.md](pas-a-pas.md).
+
+| Bloc | Usage |
+|---|---|
+| `.pa-retenir` > `.pa-retenir-lab` + `.pa-retenir-msg` + `.pa-retenir-sub` (+ `.pa-choix > div > small + b`) | « La seule chose à retenir », cas à ne pas confondre |
+| `.pa-plan` (`serre`) > `a.pa-plan-etape href="#etape-N" style="--et:var(--et-1)"` > `.pa-plan-n` + `.pa-plan-txt` (`.pa-plan-titre`, `.pa-plan-desc`) | plan des étapes, feuille 1 |
+| `.pa-reperes > b + span…` | codes et valeurs à garder sous les yeux |
+| `.pa-etape-tete > .pa-etape-num + div(.pa-etape-sur, .pa-etape-titre)` | bandeau « Étape N sur X » |
+| `.pa-saut > i + span(… b)` | raccourci « déjà fait ? passez à l'étape N » |
+| `.pa-capture > .pa-ecran(style --larg) > img + .pa-cadre / .pa-repere / .pa-masque (style --x --y --l --h)` + `.pa-legende` | capture annotée ; `pa-ecran grille` pour placer (à retirer) |
+| `.pa-capture-vide(style --haut) > b + span[[…]]` | capture à fournir |
+| `ol.pa-gestes > li data-n="N"` (`b`, `small`, `span`) | gestes numérotés comme les repères |
+| `.pa-encart.ok / .erreur / .attention / .question > i + div(b.titre + texte)` | C'est bon si / Erreur fréquente / Attention / Cas particulier |
+| `ul.pa-verif > li` (`span` + `small`) | grandes cases de la vérification finale (cases du PDF remplissable) |
+| `.pa-contact` (+ deux `span.pr-champ`) | contact en cas de doute |
+| `span.pa-touche` | touche ou valeur à taper : @, 888888 |
 
 ## Classeur et cahier (mase.css, consignes-site.css)
 

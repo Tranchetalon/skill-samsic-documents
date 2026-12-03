@@ -2,12 +2,13 @@
 
 Ce skill pour Claude Code produit les documents SAMSIC Sécurité directement au style maison :
 **fiches réflexes, consignes agents, cahiers de consignes de site, REX et synthèses client,
-classeur SSE / MASE**. Une fois le skill installé, il suffit de demander, par exemple :
+classeur SSE / MASE, pas à pas de logiciel avec captures annotées**. Une fois le skill installé, il suffit de demander, par exemple :
 
 - « Fais-moi une fiche réflexe sur la déclaration d'un accident du travail » ;
 - « Voici la consigne client du site X (PDF joint) : fais-en le cahier de consignes » ;
 - « Voici le compte rendu de l'exercice incendie d'hier : fais le REX et la synthèse client » ;
-- « Prépare le classeur SSE du site Y ».
+- « Prépare le classeur SSE du site Y » ;
+- « Voici mes captures Planimed : fais le pas à pas de la saisie des repos compensateurs ».
 
 Pas besoin de redonner le style, le logo ni un exemple : tout est dans le skill.
 

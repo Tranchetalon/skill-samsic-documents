@@ -1,0 +1,340 @@
+/* ============================================================================
+   pas-a-pas.css — Pas à pas d'un logiciel (chargé après procedure.css)
+
+   Un pas à pas apprend une manipulation à l'écran (Planimed, MySamsic,
+   Guardtek…) à quelqu'un qui ne l'a jamais faite. Il garde l'habillage
+   SAMSIC (cartouche, bandeau, pied légal) et ajoute :
+     - une feuille de vue d'ensemble : « la seule chose à retenir » + le plan ;
+     - une feuille par étape : bandeau « Étape N sur X », capture d'écran
+       ANNOTÉE (cadres et repères numérotés posés en HTML sur la capture
+       brute), gestes numérotés comme les repères, encarts « C'est bon si » /
+       « Erreur fréquente » ;
+     - une feuille de vérification finale à cases à cocher (remplissable).
+
+   Les repères et cadres sont en rouge brique #A4453A, seule couleur hors
+   marine/bleu admise ici (charte.md, exceptions) : sur une capture d'écran
+   pleine de bleus et de gris, c'est elle qui se voit.
+   ========================================================================== */
+
+/* Chaque feuille d'étape porte son propre bandeau : « (suite) » ne ferait
+   que pousser la capture d'une ligne. */
+.pa-doc .lv-suite { display: none; }
+
+/* Feuilles d'étape : en-tête resserré, la place va à la capture. */
+.pa-doc .fr-page.pa-etape-page .fr-titre { font-size: 24px; letter-spacing: -.8px; }
+.pa-doc .fr-page.pa-etape-page .fr-soustitre { font-size: 13px; }
+.pa-doc .fr-page.pa-etape-page .fr-cartouche { width: 46mm; padding: 3.5mm 5mm 3mm 10mm; gap: 1.5mm; }
+.pa-doc .fr-page.pa-etape-page .fr-cartouche-logo { width: 13mm; }
+.pa-doc .fr-page.pa-etape-page .fr-cartouche-baseline { font-size: 6.5px; }
+
+/* ================================================== Feuille de vue d'ensemble */
+
+/* « La seule chose à retenir » : le bloc qui se lit avant tout le reste. */
+.pa-retenir {
+  margin-top: 5mm;
+  padding: 4.5mm 6mm 5mm;
+  border-radius: 3mm;
+  background: linear-gradient(120deg, var(--dom) 0%, var(--dom-fonce) 100%);
+  color: #fff; text-align: center;
+  break-inside: avoid;
+}
+.pa-retenir-lab {
+  font-size: 8.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: #6FC1EA;
+}
+.pa-retenir-msg {
+  font-family: var(--font-titre);
+  font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.3px;
+  margin-top: 1.5mm;
+}
+.pa-retenir-msg .pa-touche { font-size: 19px; }
+.pa-retenir-sub { font-size: 11px; line-height: 1.45; color: #dfe8f1; margin-top: 1.2mm; }
+
+/* Deux (ou trois) cas à ne pas confondre, sous le message. */
+.pa-choix {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3mm;
+  margin-top: 3mm;
+}
+.pa-choix > div {
+  background: #fff; color: var(--dom);
+  border-radius: 2.5mm; padding: 2.2mm 3mm;
+}
+.pa-choix small { display: block; font-size: 9.5px; color: #4A5C74; }
+.pa-choix b {
+  display: block; margin-top: .5mm;
+  font-family: var(--font-titre); font-size: 12.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+
+/* Le plan : une ligne par étape, flèche entre deux étapes. */
+.pa-plan { display: flex; flex-direction: column; gap: 4.5mm; margin-top: 5mm; }
+.pa-plan-etape {
+  position: relative;
+  display: flex; align-items: stretch;
+  background: #fff; border-radius: 3mm; overflow: visible;
+  box-shadow: 0 1px 4px rgba(34, 52, 74, .07);
+  color: inherit; text-decoration: none;
+  break-inside: avoid;
+}
+.pa-plan-etape:not(:last-child)::after {
+  content: ''; position: absolute; left: 50%; bottom: -3.6mm; transform: translateX(-50%);
+  border-left: 2.4mm solid transparent; border-right: 2.4mm solid transparent;
+  border-top: 2.4mm solid #B9C4CF;
+}
+.pa-plan-n {
+  flex: 0 0 17mm;
+  display: grid; place-items: center;
+  border-radius: 3mm 0 0 3mm;
+  background: var(--et, var(--dom)); color: #fff;
+  font-family: var(--font-titre); font-size: 24px; font-weight: 800; letter-spacing: -.5px;
+}
+.pa-plan-txt { flex: 1; min-width: 0; padding: 2.6mm 4.5mm; }
+.pa-plan-titre, .pa-plan-desc { display: block; }
+.pa-plan-titre {
+  font-family: var(--font-titre);
+  font-size: 15px; font-weight: 800; line-height: 1.1; letter-spacing: -.2px;
+  text-transform: uppercase; color: var(--et, var(--dom));
+}
+.pa-plan-desc { font-size: 10.8px; line-height: 1.4; color: #4A5C74; margin-top: 1mm; }
+/* 7 étapes et plus : lignes plus basses. */
+.pa-plan.serre { gap: 3.2mm; }
+.pa-plan.serre .pa-plan-etape:not(:last-child)::after { bottom: -2.9mm; border-width: 2mm 2mm 0; }
+.pa-plan.serre .pa-plan-n { flex-basis: 14mm; font-size: 20px; }
+.pa-plan.serre .pa-plan-txt { padding: 1.8mm 4mm; }
+.pa-plan.serre .pa-plan-titre { font-size: 13.5px; }
+.pa-plan.serre .pa-plan-desc { font-size: 10.2px; margin-top: .6mm; }
+
+/* Repères à garder sous les yeux (client, mission, niveau…). */
+.pa-reperes {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2mm;
+  margin-top: 4mm;
+  font-size: 9.5px; color: #6b7785;
+}
+.pa-reperes > b { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 8.5px; }
+.pa-reperes span {
+  padding: 1mm 3mm; border-radius: 20px;
+  background: #fff; border: 1px solid #DCE3EA; color: var(--dom); font-weight: 600;
+}
+
+/* Touche ou texte à taper tel quel : @, 888888, Ctrl + S. */
+.pa-touche {
+  display: inline-block; padding: 0 1.6mm; margin: 0 .3mm;
+  border: 1.2px solid currentColor; border-bottom-width: 2.4px; border-radius: 1.2mm;
+  font-family: var(--font-titre); font-weight: 800; line-height: 1.25;
+}
+
+/* ======================================================== Feuille d'étape */
+
+/* Bandeau d'étape : gros numéro, « Étape N sur X », intitulé. */
+.pa-etape-tete {
+  display: flex; align-items: center; gap: 5mm;
+  margin-top: 4mm;
+  padding: 3.5mm 5mm;
+  border-radius: 3mm;
+  background: linear-gradient(120deg, var(--dom) 0%, var(--dom-fonce) 100%);
+  color: #fff;
+  break-inside: avoid;
+}
+.pa-etape-num {
+  flex: 0 0 auto; min-width: 16mm; height: 16mm; padding: 0 2mm; box-sizing: border-box;
+  border-radius: 8mm;
+  background: var(--acc); color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-titre); font-size: 27px; font-weight: 800; letter-spacing: -1px;
+}
+.pa-etape-sur {
+  font-size: 8.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: #6FC1EA;
+}
+.pa-etape-titre {
+  font-family: var(--font-titre);
+  font-size: 20px; font-weight: 800; line-height: 1.05; letter-spacing: -.4px;
+  text-transform: uppercase; margin-top: .8mm;
+}
+
+/* Raccourci : « L'agent est déjà dans la liste ? → passez à l'étape 3 ». */
+.pa-saut {
+  display: flex; align-items: center; justify-content: center; gap: 3mm;
+  margin-top: 3mm; padding: 2.6mm 5mm;
+  border-radius: 3mm;
+  background: color-mix(in srgb, var(--acc) 12%, #fff);
+  border: 1.5px solid var(--acc);
+  font-size: 11.5px; color: #2b3641; text-align: center;
+  break-inside: avoid;
+}
+.pa-saut b {
+  font-family: var(--font-titre); font-weight: 800; text-transform: uppercase;
+  color: var(--dom); font-size: 13px;
+}
+.pa-saut svg { width: 5mm; height: 5mm; color: var(--acc); flex: 0 0 auto; }
+
+/* --------------------------------------------- Capture d'écran annotée */
+/* .pa-capture  carte blanche, centre la capture
+   .pa-ecran    boîte qui épouse EXACTEMENT l'image : les annotations s'y
+                placent en % de la largeur et de la hauteur de l'image.
+                Taille réglable par la LARGEUR seulement : style="--larg:70%"
+                (100 % par défaut). Une hauteur imposée déformerait la boîte
+                et décalerait les annotations : une capture trop haute se
+                réduit donc par --larg.                                      */
+.pa-capture {
+  margin-top: 3.5mm;
+  padding: 2.5mm;
+  background: #fff; border: 1px solid #DCE3EA; border-radius: 3mm;
+  box-shadow: 0 1px 4px rgba(34, 52, 74, .07);
+  text-align: center;
+  break-inside: avoid;
+}
+.pa-ecran {
+  position: relative; display: inline-block;
+  width: var(--larg, 100%); max-width: 100%;
+  vertical-align: top; line-height: 0;
+}
+.pa-ecran > img { display: block; width: 100%; height: auto; border-radius: 1mm; }
+.pa-legende {
+  font-size: 8.5px; color: #7d8894; font-style: italic;
+  margin-top: 1.5mm; line-height: 1.3;
+}
+
+/* Cadre : style="--x:12%; --y:30%; --l:40%; --h:12%" (coin haut-gauche, taille). */
+.pa-cadre {
+  position: absolute;
+  left: var(--x); top: var(--y); width: var(--l); height: var(--h);
+  border: 2.2px solid #A4453A; border-radius: 1.2mm;
+  box-shadow: 0 0 0 1.2px rgba(255, 255, 255, .85);
+  box-sizing: border-box;
+}
+/* Repère : style="--x:12%; --y:30%" = CENTRE de la pastille. */
+.pa-repere {
+  position: absolute;
+  left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 6.2mm; height: 6.2mm; border-radius: 50%;
+  background: #A4453A; color: #fff;
+  box-shadow: 0 0 0 1mm #fff, 0 1px 3px rgba(0, 0, 0, .25);
+  display: grid; place-items: center;
+  font-family: var(--font-titre); font-size: 12.5px; font-weight: 800; line-height: 1;
+}
+/* Masque : cache une zone (nom, téléphone). VISUEL SEULEMENT : l'image
+   complète reste dans le PDF. Une donnée qui ne doit pas sortir s'efface
+   dans le fichier image lui-même (voir references/pas-a-pas.md). */
+.pa-masque {
+  position: absolute;
+  left: var(--x); top: var(--y); width: var(--l); height: var(--h);
+  background: repeating-linear-gradient(135deg, #D3DAE2 0 1.2mm, #E4E9EE 1.2mm 2.4mm);
+  border-radius: .8mm;
+}
+/* Aide au placement, à retirer avant le PDF final : quadrillage tous les
+   10 %, renforcé à 50 %. pdf.js signale une grille oubliée. */
+.pa-ecran.grille::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(0, 131, 190, .75) 1px, transparent 1px),
+    linear-gradient(rgba(0, 131, 190, .75) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 131, 190, .3) 1px, transparent 1px),
+    linear-gradient(rgba(0, 131, 190, .3) 1px, transparent 1px);
+  background-size: 50% 50%, 50% 50%, 10% 10%, 10% 10%;
+}
+
+/* Capture manquante : emplacement pointillé, avec un repère [[…]] dedans
+   pour que pdf.js le signale. Hauteur : style="--haut:60mm". */
+.pa-capture-vide {
+  margin-top: 3.5mm;
+  height: var(--haut, 70mm);
+  border: 2px dashed #B9C4CF; border-radius: 3mm;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm;
+  color: #8b96a2; text-align: center;
+  break-inside: avoid;
+}
+.pa-capture-vide b {
+  font-family: var(--font-titre); font-size: 15px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.pa-capture-vide span { font-size: 10px; }
+
+/* ------------------------------------------------------ Gestes numérotés */
+/* Un geste par ligne, numéro identique au repère de la capture :
+   <li data-n="2">. Le numéro est écrit, pas compté : une étape 2B peut
+   commencer au geste 2. */
+.pa-gestes { list-style: none; margin: 3.5mm 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.8mm; }
+/* Mise en page en BLOC, jamais en flex : en flex, chaque <b> deviendrait un
+   élément à part et les espaces qui l'entourent disparaîtraient. */
+.pa-gestes li {
+  position: relative;
+  box-sizing: border-box;
+  padding: 2.4mm 4mm 2.4mm 13mm;
+  background: #fff; border-radius: 2.5mm;
+  box-shadow: 0 1px 4px rgba(34, 52, 74, .07);
+  font-size: 12px; font-weight: 600; line-height: 1.35; color: #2b3641;
+  break-inside: avoid;
+}
+.pa-gestes li::before {
+  content: attr(data-n);
+  position: absolute; left: 3.5mm; top: 50%; transform: translateY(-50%);
+  width: 6.2mm; height: 6.2mm; border-radius: 50%;
+  background: #A4453A; color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-titre); font-size: 12.5px; font-weight: 800; line-height: 1;
+}
+.pa-gestes li b { color: var(--dom); font-weight: 800; }
+.pa-gestes li small { display: block; font-size: 10px; font-weight: 400; color: #4A5C74; margin-top: .5mm; }
+.pa-gestes li > span { display: block; }
+
+/* -------------------------------------------------------------- Encarts */
+/* ok        « C'est bon si : » — ce que l'on voit quand c'est réussi
+   erreur    « Erreur fréquente : » — l'erreur qu'on voit vraiment
+   attention « Attention : » — le piège qui fait échouer sans erreur visible
+   question  « L'agent n'est pas dans la liste ? » — un cas et sa réponse   */
+.pa-encart {
+  display: flex; gap: 3mm; align-items: flex-start;
+  margin-top: 2.5mm; padding: 2.6mm 4mm;
+  border-radius: 2.5mm; border-left: 4px solid;
+  font-size: 10.8px; line-height: 1.45; color: #2b3641;
+  break-inside: avoid;
+}
+.pa-encart > svg { flex: 0 0 auto; width: 4.6mm; height: 4.6mm; margin-top: .4mm; stroke-width: 2.4; }
+.pa-encart b.titre {
+  display: block;
+  font-family: var(--font-titre); font-size: 12px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .02em; margin-bottom: .4mm;
+}
+.pa-encart.ok        { background: #EEF6F0; border-color: #3E7B54; }
+.pa-encart.ok        > svg, .pa-encart.ok b.titre { color: #2E6444; }
+.pa-encart.erreur    { background: #FBEDEB; border-color: #A4453A; }
+.pa-encart.erreur    > svg, .pa-encart.erreur b.titre { color: #8C2F26; }
+.pa-encart.attention { background: #FDF8EC; border-color: #C9A227; }
+.pa-encart.attention > svg, .pa-encart.attention b.titre { color: #8a6614; }
+.pa-encart.question  { background: color-mix(in srgb, var(--acc) 9%, #fff); border-color: var(--acc); }
+.pa-encart.question  > svg, .pa-encart.question b.titre { color: var(--dom); }
+
+/* ================================================ Vérification finale */
+/* Grandes cases à cocher, une par point vérifiable. Chaque case devient un
+   champ du PDF remplissable (procedure.js lit la géométrie du ::before). */
+.pa-verif { list-style: none; margin: 5mm 0 0; padding: 0; display: flex; flex-direction: column; gap: 3mm; }
+.pa-verif li {
+  position: relative;
+  box-sizing: border-box;
+  padding: 5.2mm 5mm 5.2mm 22mm;
+  background: #fff; border-radius: 3mm;
+  box-shadow: 0 1px 4px rgba(34, 52, 74, .07);
+  font-family: var(--font-titre); font-size: 15px; font-weight: 800; line-height: 1.2;
+  text-transform: uppercase; letter-spacing: -.1px; color: var(--dom);
+  break-inside: avoid;
+}
+/* Case centrée verticalement : procedure.js pose le champ au même endroit
+   (left du ::before, centrage sur la hauteur de la ligne). */
+.pa-verif li::before {
+  content: ''; position: absolute; left: 6mm; top: 50%; transform: translateY(-50%);
+  width: 9.5mm; height: 9.5mm; box-sizing: border-box;
+  border: 2.2px solid var(--dom); border-radius: 2mm; background: #fff;
+}
+.pa-verif li small {
+  display: block; margin-top: .6mm;
+  font-family: var(--font-texte); font-size: 10px; font-weight: 400;
+  text-transform: none; letter-spacing: 0; color: #4A5C74;
+}
+.pa-verif li > span { display: block; }
+
+/* Contact en cas de doute : nom et téléphone à écrire (champs du PDF). */
+.pa-contact {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 2mm 4mm;
+  margin-top: 2.5mm; font-size: 10.8px; color: #2b3641;
+}

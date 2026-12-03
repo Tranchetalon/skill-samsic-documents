@@ -27,6 +27,7 @@ Familles utilisées par `data-famille` sur `<body>` :
 | `consigne` | consignes RH, prévention | marine | bleu |
 | `rex` | retours d'expérience | marine | bleu |
 | `mase` | classeur SSE, cahier de consignes de site | marine | bleu |
+| `consigne` + `data-libelle="Pas à pas · Logiciel"` | pas à pas d'un logiciel | marine | bleu |
 | `exploitation` | fiche réflexe « Vie du poste » | marine `#22344A` | or `#C9A227` |
 | `rh` | fiche réflexe « Démarches RH » | bleu `#3D6491` | or `#D9943F` |
 | `equipement` | fiche réflexe « Tenue & matériel » | brun `#7A3B2E` | or `#D9A441` |
@@ -40,7 +41,10 @@ Exceptions admises, et seulement celles-là :
 - rouge `#A4453A` pour une étape ou une tuile de **danger** (feu, explosion, « je me mets à l'abri ») ;
 - l'échelle d'évaluation des REX : vert *Acquis*, ambre *En cours d'acquisition*, rouge *Non acquis* ;
 - les encadrés « Je fais » (vert) / « Je ne fais pas » (rouge) ;
-- l'encart ambré « Points de vigilance » des fiches réflexes.
+- l'encart ambré « Points de vigilance » des fiches réflexes ;
+- pas à pas : cadres et repères numérotés **rouge brique `#A4453A`** posés sur les captures d'écran
+  (et leurs numéros de gestes), encarts « C'est bon si » (vert), « Erreur fréquente » (rouge),
+  « Attention » (ambré).
 
 ## Typographie
 

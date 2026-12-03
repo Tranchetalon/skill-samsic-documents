@@ -31,7 +31,10 @@ async function poserChamps(fichierPdf, champs) {
     if (!page) continue;
     const hauteur = page.getHeight();
     const rect = { x: c.x, y: hauteur - c.y - c.h, width: c.l, height: c.h };
-    const style = { ...rect, borderWidth: 0, textColor: MARINE };
+    // Fond et bordure explicitement ABSENTS : sans ces deux clés, pdf-lib pose un
+    // fond blanc et une bordure noire, et l'apparence d'une case à cocher, générée
+    // aussitôt, masque la case dessinée en dessous (constaté le 03/12/2026).
+    const style = { ...rect, borderWidth: 0, textColor: MARINE, backgroundColor: undefined, borderColor: undefined };
     let champ;
     if (c.type === 'case') {
       champ = form.createCheckBox(c.nom);

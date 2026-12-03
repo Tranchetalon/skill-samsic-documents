@@ -193,6 +193,11 @@
         ' mm coupés en bas de cette page. Raccourcir ou répartir sur une page de plus.</div>');
     });
     document.body.setAttribute('data-pages-debordantes', n);
+    // Image introuvable (capture mal nommée, oubliée dans img/) : signalée par pdf.js.
+    const manquantes = [...document.querySelectorAll('img')]
+      .filter((img) => img.complete && img.naturalWidth === 0)
+      .map((img) => (img.getAttribute('src') || '').slice(0, 60));
+    document.body.setAttribute('data-images-manquantes', manquantes.join(' | '));
     champs();
   }
 
@@ -202,7 +207,7 @@
   // <script id="samsic-champs">. Repérage automatique :
   //   texte : cellule vide d'un tableau, .ms-ligne vide, .pr-champ, .fr-sig-case,
   //           cadre de .ms-signatures, .ms-zone, .ms-score-box vide, .ms-role-champs .v vide
-  //   case  : .ms-case, .pr-check li (hors .pr-cas), cellule vide de moins de 9 mm
+  //   case  : .ms-case, .pr-check li (hors .pr-cas), .pa-verif li, cellule vide de moins de 9 mm
   // Forcer : data-champ="Nom" (data-champ-type="case" pour une case).
   // Exclure : data-champ="non" sur l'élément ou un parent.
   function champs() {
@@ -295,6 +300,15 @@
         const r = el.getBoundingClientRect();
         const c = 4.2 * MM;
         poser('case', boite(r, 0, 1.7 * MM, c, c), el.textContent);
+      });
+      // Pas à pas : grande case de la vérification finale, lue sur le ::before
+      // lui-même pour que le champ tombe juste quelle que soit sa taille.
+      page.querySelectorAll('.pa-verif li').forEach((el) => {
+        if (fait.has(el) || exclu(el)) return;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el, '::before');
+        const c = parseFloat(cs.width);
+        poser('case', boite(r, parseFloat(cs.left), (r.height - c) / 2, c, c), el.textContent);
       });
     });
 
