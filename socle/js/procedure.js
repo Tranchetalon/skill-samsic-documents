@@ -169,6 +169,23 @@
     img.src = window.SAMSIC_LOGO_B64;
   });
 
+  // Pas à pas : un lien « Sommaire » sur chaque feuille après la première, qui
+  // ramène à la vue d'ensemble sans faire défiler tout le PDF. Dans le bandeau
+  // d'étape s'il y en a un, sinon sous l'en-tête (feuille de vérification).
+  const pa = document.querySelector('.pa-doc');
+  if (pa) {
+    const feuilles = pa.querySelectorAll('.fr-page');
+    if (feuilles[0] && !feuilles[0].id) feuilles[0].id = 'sommaire';
+    feuilles.forEach((f, k) => {
+      if (k === 0 || f.querySelector('.pa-retour')) return;
+      const lien = `<a class="pa-retour" href="#${feuilles[0].id}"><i data-ic="livre"></i>Sommaire</a>`;
+      const tete = f.querySelector('.pa-etape-tete');
+      const ent = f.querySelector('.fr-entete');
+      if (tete) tete.insertAdjacentHTML('beforeend', lien);
+      else if (ent) ent.insertAdjacentHTML('afterend', `<div class="pa-retour-ligne">${lien}</div>`);
+    });
+  }
+
   document.querySelectorAll('i[data-ic]').forEach((el) => {
     el.outerHTML = ic(el.dataset.ic);
   });

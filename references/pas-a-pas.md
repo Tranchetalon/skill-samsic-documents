@@ -25,7 +25,9 @@ Modèle : `modeles/pas-a-pas.html` (type `pas-a-pas`).
    - **repères** (`pa-reperes`) : codes et valeurs à garder sous les yeux (client 888888,
      mission 1, niveau 99). Jamais un mot de passe.
 2. **Une feuille par étape** (`fr-page pa-etape-page`, `id="etape-N"`), de 3 à 8 étapes :
-   - bandeau d'étape (`pa-etape-tete`) : numéro, « Étape N sur X », intitulé (verbe + objet) ;
+   - bandeau d'étape (`pa-etape-tete`) : numéro, « Étape N sur X », intitulé (verbe + objet).
+     Le lien cliquable « Sommaire », qui ramène à la feuille 1, y est posé **automatiquement**
+     (`procedure.js`), et sous l'en-tête de la feuille de vérification : rien à écrire ;
    - **raccourci** facultatif (`pa-saut`) : le cas où l'on saute l'étape ;
    - **capture annotée** (`pa-capture`, voir plus bas), ou `pa-capture-vide` si elle manque ;
    - **gestes** (`pa-gestes`) : un geste par ligne, **numéros identiques aux repères** de la

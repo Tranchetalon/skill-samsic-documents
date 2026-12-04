@@ -104,6 +104,7 @@ Méthode d'annotation et règles : [pas-a-pas.md](pas-a-pas.md).
 | `.pa-plan` (`serre`) > `a.pa-plan-etape href="#etape-N" style="--et:var(--et-1)"` > `.pa-plan-n` + `.pa-plan-txt` (`.pa-plan-titre`, `.pa-plan-desc`) | plan des étapes, feuille 1 |
 | `.pa-reperes > b + span…` | codes et valeurs à garder sous les yeux |
 | `.pa-etape-tete > .pa-etape-num + div(.pa-etape-sur, .pa-etape-titre)` | bandeau « Étape N sur X » |
+| `a.pa-retour` | lien « Sommaire » vers la feuille 1, posé automatiquement sur chaque feuille d'un pas à pas (ne pas l'écrire) |
 | `.pa-saut > i + span(… b)` | raccourci « déjà fait ? passez à l'étape N » |
 | `.pa-capture > .pa-ecran(style --larg) > img + .pa-cadre / .pa-repere / .pa-masque (style --x --y --l --h)` + `.pa-legende` | capture annotée ; `pa-ecran grille` pour placer (à retirer) |
 | `.pa-capture-vide(style --haut) > b + span[[…]]` | capture à fournir |
